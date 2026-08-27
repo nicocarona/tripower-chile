@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriPower Team Chile</title>
+<meta name="description" content="TriPower Chile — equipo de triatlón, ciclismo y running en Talca. Entrenamiento presencial y online, todos los niveles.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230B0B0D'/%3E%3Cpath d='M118 36 L66 104 L94 104 L82 164 L134 96 L106 96 Z' fill='%23E5B93C'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TriPower Team Chile">
+<meta property="og:description" content="Entrenamos para ir más allá de los límites. Triatlón, ciclismo y running en Talca — presencial y online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --black:#0B0B0D;
+  --charcoal:#15161B;
+  --gold:#C9A227;
+  --gold-bright:#E5B93C;
+  --gold-deep:#6E5310;
+  --magenta:#B0175A;
+  --paper:#F2F1EE;
+  --ink-dark:#0B0B0D;
+  --ink-light:#F7F6F3;
+  --dim-light:rgba(247,246,243,.62);
+  --dim-dark:rgba(11,11,13,.62);
+  --hair:rgba(247,246,243,.14);
+
+  --f-display:'Anton', 'Oswald', Impact, sans-serif;
+  --f-cond:'Oswald', 'Inter', sans-serif;
+  --f-body:'Inter', system-ui, -apple-system, sans-serif;
+
+  --panel-radius:26px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--f-body);
+  background:var(--black);
+  color:var(--ink-light);
+  line-height:1.6;
+  /* clip no crea contenedor de scroll: evita que Safari rompa el position:sticky */
+  overflow-x:hidden;
+  overflow-x:clip;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:4px}
+
+/* ============ MARCA / LOGO ============
+   --logo es la imagen que se usa en TODOS los rayos del sitio.
+   Por defecto es el rayo dibujado en SVG; el script de abajo lo
+   reemplaza por tu archivo si existe (ver la constante LOGO).      */
+:root{
+  --logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M118 36 L66 104 L94 104 L82 164 L134 96 L106 96 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+.mk{
+  display:inline-block;flex:none;vertical-align:middle;width:1em;height:1em;
+  background-color:currentColor;
+  -webkit-mask:var(--logo) center/contain no-repeat;
+          mask:var(--logo) center/contain no-repeat;
+}
+/* modo "color": la imagen se ve con sus propios colores, sin teñir */
+[data-logo="color"] .mk{
+  background-color:transparent;-webkit-mask:none;mask:none;
+  background:var(--logo) center/contain no-repeat;
+}
+.mk-big{position:absolute;inset:24%;width:auto;height:auto}
+.avatar .mk{position:absolute;inset:27%;width:auto;height:auto}
+
+/* ============ SCROLL PROGRESS ============ */
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:100%;
+  background:transparent;z-index:120;pointer-events:none;
+}
+.progress i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold-bright),var(--magenta));
+  transition:width .08s linear;
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:110;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;padding:1.1rem clamp(1rem,4vw,2.6rem);
+  color:var(--nav-ink,var(--ink-light));
+  transition:color .45s ease;
+  pointer-events:none;
+}
+.nav > *{pointer-events:auto}
+.brand{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--f-display);font-size:1.35rem;letter-spacing:.06em;
+  text-decoration:none;line-height:1;
+}
+.brand svg,.brand .mk{width:26px;height:26px;flex:none}
+.nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center}
+.nav-links a{
+  font-family:var(--f-cond);font-size:.82rem;letter-spacing:.14em;
+  text-transform:uppercase;text-decoration:none;opacity:.78;
+  transition:opacity .25s ease;position:relative;padding:.2rem 0;
+}
+.nav-links a:hover{opacity:1}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-2px;height:2px;width:0;
+  background:currentColor;transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-family:var(--f-cond);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  border:2px solid currentColor;border-radius:100px;padding:.55rem 1.3rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;
+  transition:background .3s ease,color .3s ease,transform .2s ease;
+}
+.nav-cta:hover{background:currentColor;transform:translateY(-2px)}
+.nav-cta:hover span{mix-blend-mode:difference}
+@media(max-width:940px){.nav-links{display:none}}
+
+/* ============ STAGE / HORIZONTAL PANELS ============ */
+.stage{position:relative}
+.stage-sticky{
+  position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  background:var(--black);
+}
+.panels{position:absolute;inset:0}
+
+.panel{
+  position:absolute;inset:0;
+  background:var(--bg);color:var(--ink);
+  will-change:transform;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.panel + .panel{
+  border-top-left-radius:var(--panel-radius);
+  border-bottom-left-radius:var(--panel-radius);
+  box-shadow:-24px 0 70px rgba(0,0,0,.38);
+}
+.panel-inner{
+  width:100%;height:100%;
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  align-items:center;gap:clamp(1rem,4vw,4rem);
+  padding:6.5rem clamp(1.2rem,5vw,5rem) 6rem;
+  max-width:1500px;margin:0 auto;
+  will-change:transform,opacity;
+  position:relative;z-index:2;
+}
+.ghost{
+  position:absolute;left:-.06em;bottom:-.22em;
+  font-family:var(--f-display);
+  font-size:clamp(7rem,22vw,20rem);
+  line-height:.8;letter-spacing:-.02em;
+  color:var(--ghost);
+  pointer-events:none;user-select:none;z-index:1;
+  white-space:nowrap;
+}
+
+/* --- medallion --- */
+.mark-wrap{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;min-width:0;
+}
+.medallion{
+  width:min(46vh,400px);height:min(46vh,400px);
+  position:relative;
+}
+.medallion svg{width:100%;height:100%;overflow:visible}
+.ring-text{animation:spin 34s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{
+  position:absolute;right:2%;bottom:4%;
+  width:27%;height:27%;border-radius:50%;
+  background:var(--bg);border:3px solid var(--pill-bg);
+  display:grid;place-items:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.badge svg{width:56%;height:56%}
+
+/* --- copy --- */
+.copy{min-width:0}
+.eyebrow{
+  font-family:var(--f-cond);font-size:.78rem;font-weight:500;
+  letter-spacing:.26em;text-transform:uppercase;
+  color:var(--pill-bg);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.eyebrow .idx{
+  font-variant-numeric:tabular-nums;opacity:.65;
+  padding-right:.6rem;border-right:1px solid currentColor;
+}
+.panel h1,.panel h2{
+  font-family:var(--f-display);
+  font-size:clamp(2.6rem,7.2vw,6.4rem);
+  line-height:.92;letter-spacing:-.005em;
+  text-transform:uppercase;text-wrap:balance;
+  margin-bottom:1.1rem;
+}
+.panel h1 em,.panel h2 em{font-style:normal;color:var(--pill-bg)}
+.panel p.lede{
+  font-size:clamp(.98rem,1.35vw,1.14rem);
+  color:var(--dim);max-width:46ch;margin-bottom:1.6rem;
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:.5rem .55rem;margin-bottom:1.9rem;
+}
+.meta span{
+  font-family:var(--f-cond);font-size:.72rem;letter-spacing:.13em;
+  text-transform:uppercase;padding:.4rem .85rem;border-radius:100px;
+  border:1px solid var(--hairline);color:var(--dim);
+}
+.pill{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:var(--pill-bg);color:var(--pill-ink);
+  font-family:var(--f-cond);font-weight:600;
+  font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:.95rem 1.9rem;border-radius:100px;text-decoration:none;
+  transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s ease;
+}
+.pill:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.pill .bolt{transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.pill:hover .bolt{transform:translateX(4px) rotate(-8deg)}
+
+/* --- stage UI --- */
+.stage-ui{
+  position:absolute;left:0;right:0;bottom:clamp(1rem,3vh,2.2rem);
+  z-index:20;display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:0 clamp(1.2rem,5vw,5rem);
+  color:var(--nav-ink,var(--ink-light));
+  transition:color .45s ease;
+}
+.dots{display:flex;gap:.55rem;align-items:center}
+.dot{
+  width:34px;height:4px;border-radius:100px;
+  background:currentColor;opacity:.28;
+  transition:opacity .3s ease,transform .3s ease;
+}
+.dot[aria-current="true"]{opacity:1;transform:scaleY(2)}
+.dot:hover{opacity:.7}
+.arrows{display:flex;gap:.6rem}
+.arrow{
+  width:48px;height:48px;border-radius:50%;
+  border:2px solid currentColor;display:grid;place-items:center;
+  transition:background .25s ease,transform .2s ease,opacity .25s ease;
+}
+.arrow:hover:not(:disabled){transform:scale(1.08)}
+.arrow:disabled{opacity:.25;cursor:default}
+.arrow svg{width:17px;height:17px}
+.hint{
+  font-family:var(--f-cond);font-size:.7rem;letter-spacing:.22em;
+  text-transform:uppercase;opacity:.55;display:block;white-space:nowrap;
+}
+@media(max-width:760px){
+  .stage-ui{gap:.6rem;padding:0 1.1rem;bottom:1rem}
+  .dots{gap:.35rem}
+  .dot{width:16px;height:3px}
+  .arrow{width:40px;height:40px}
+  .arrow svg{width:15px;height:15px}
+  .hint{display:none}
+}
+
+/* reduced-motion fallback: native horizontal snap */
+.stage.static{height:auto!important}
+.stage.static .stage-sticky{position:static;height:auto;overflow:visible}
+.stage.static .panels{
+  position:static;display:flex;overflow-x:auto;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.stage.static .panels::-webkit-scrollbar{display:none}
+.stage.static .panel{
+  position:relative;inset:auto;flex:0 0 100%;
+  height:100vh;height:100svh;scroll-snap-align:start;
+  transform:none!important;border-radius:0;box-shadow:none;
+}
+.stage.static .panel-inner{transform:none!important;opacity:1!important}
+.stage.static .stage-ui{position:sticky;bottom:1.2rem;margin-top:-4.5rem}
+
+@media(max-width:860px){
+  .panel-inner{
+    grid-template-columns:1fr;align-content:center;
+    /* el padding derecho deja libre la franja del panel siguiente */
+    gap:1.1rem;padding:4.6rem 4.2rem 6.4rem 1.3rem;text-align:left;
+  }
+  .medallion{width:min(24vh,168px);height:min(24vh,168px)}
+  .mark-wrap{justify-content:flex-start}
+  .panel + .panel{--panel-radius:18px;box-shadow:-14px 0 40px rgba(0,0,0,.45)}
+}
+@media(max-width:760px){
+  .nav{padding:.85rem 1rem}
+  .brand{font-size:1.1rem}
+  .brand svg,.brand .mk{width:21px;height:21px}
+  .nav-cta{font-size:.64rem;padding:.45rem .85rem;border-width:1.5px;white-space:nowrap;letter-spacing:.1em}
+  .eyebrow{font-size:.68rem;margin-bottom:.65rem}
+  .panel h1,.panel h2{font-size:clamp(1.9rem,8.2vw,3rem);margin-bottom:.85rem}
+  .panel p.lede{font-size:.94rem;max-width:none;margin-bottom:1.2rem}
+  .meta{gap:.4rem;margin-bottom:1.3rem}
+  .meta span{font-size:.65rem;padding:.32rem .7rem}
+  .pill{font-size:.8rem;padding:.8rem 1.4rem}
+  .ghost{font-size:clamp(4.5rem,26vw,9rem)}
+}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  background:var(--gold);color:var(--ink-dark);
+  border-block:1px solid rgba(11,11,13,.18);
+  overflow:hidden;padding:.85rem 0;
+}
+.marquee-track{
+  display:flex;width:max-content;
+  animation:slide 26s linear infinite;
+}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee span{
+  font-family:var(--f-display);font-size:1.15rem;letter-spacing:.06em;
+  text-transform:uppercase;padding:0 1.4rem;display:inline-flex;
+  align-items:center;gap:1.4rem;white-space:nowrap;
+}
+
+/* ============ GENERIC SECTIONS ============ */
+.wrap{max-width:1280px;margin:0 auto;padding:clamp(4rem,9vh,7rem) clamp(1.2rem,5vw,3rem)}
+.sec-head{margin-bottom:clamp(2rem,5vh,3.4rem);max-width:60ch}
+.sec-eyebrow{
+  font-family:var(--f-cond);font-size:.75rem;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold-bright);margin-bottom:.8rem;
+  display:flex;align-items:center;gap:.55rem;
+}
+.sec-head h2{
+  font-family:var(--f-display);
+  font-size:clamp(2.1rem,5.2vw,4rem);line-height:.95;
+  text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;
+}
+.sec-head p{color:var(--dim-light);margin-top:.9rem;max-width:52ch}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ MODALIDAD TOGGLE ============ */
+.mode{background:var(--charcoal)}
+.switch{
+  display:inline-flex;background:rgba(247,246,243,.07);
+  border:1px solid var(--hair);border-radius:100px;padding:5px;
+  position:relative;margin-bottom:2.4rem;
+}
+.switch .thumb{
+  position:absolute;top:5px;bottom:5px;left:5px;
+  border-radius:100px;background:var(--gold-bright);
+  transition:transform .42s cubic-bezier(.4,1.3,.4,1),width .42s cubic-bezier(.4,1.3,.4,1);
+  z-index:0;
+}
+.switch button{
+  position:relative;z-index:1;
+  font-family:var(--f-cond);font-size:.85rem;letter-spacing:.16em;
+  text-transform:uppercase;padding:.72rem 1.7rem;border-radius:100px;
+  color:var(--dim-light);transition:color .3s ease;
+}
+.switch button[aria-selected="true"]{color:var(--ink-dark)}
+
+.mode-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+@media(max-width:840px){.mode-grid{grid-template-columns:1fr}}
+.mode-panel h3{
+  font-family:var(--f-display);font-size:clamp(1.6rem,3.2vw,2.4rem);
+  text-transform:uppercase;margin-bottom:.8rem;line-height:1;
+}
+.mode-panel > p{color:var(--dim-light);margin-bottom:1.6rem;max-width:48ch}
+.mode-list{list-style:none;display:grid;gap:.1rem}
+.mode-list li{
+  display:flex;gap:.9rem;align-items:flex-start;
+  padding:.85rem 0;border-top:1px solid var(--hair);
+}
+.mode-list li:last-child{border-bottom:1px solid var(--hair)}
+.mode-list svg{flex:none;width:16px;height:16px;margin-top:.3rem;color:var(--gold-bright)}
+.mode-list b{font-weight:600;display:block;font-size:.97rem}
+.mode-list small{color:var(--dim-light);font-size:.87rem}
+.mode-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  background:var(--hair);border:1px solid var(--hair);border-radius:14px;overflow:hidden;
+}
+.stat{background:var(--charcoal);padding:1.5rem 1.3rem}
+.stat .n{
+  font-family:var(--f-display);font-size:clamp(1.9rem,4vw,2.7rem);
+  line-height:1;color:var(--gold-bright);font-variant-numeric:tabular-nums;
+}
+.stat .l{
+  font-family:var(--f-cond);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim-light);margin-top:.45rem;
+}
+.fade-swap{animation:fadeUp .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ============ ATLETAS ============ */
+.athletes{background:var(--black)}
+.rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.rail{
+  display:flex;gap:1.2rem;overflow-x:auto;padding:1.6rem .3rem 2.2rem;
+  scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.rail.dragging *{pointer-events:none}
+.acard{
+  flex:0 0 clamp(260px,30vw,330px);scroll-snap-align:start;
+  background:var(--charcoal);border:1px solid var(--hair);
+  border-radius:18px;padding:1.7rem;
+  display:flex;flex-direction:column;gap:.9rem;
+  transition:border-color .3s ease,transform .3s cubic-bezier(.2,.8,.3,1),background .3s ease;
+}
+.acard:hover{border-color:var(--gold-bright);transform:translateY(-6px);background:#191A20}
+.avatar{
+  width:78px;height:78px;border-radius:50%;flex:none;
+  display:grid;place-items:center;position:relative;
+  background:var(--black);
+}
+.avatar svg{width:100%;height:100%}
+.acard h3{font-family:var(--f-display);font-size:1.5rem;text-transform:uppercase;line-height:1}
+.acard .spec{
+  font-family:var(--f-cond);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold-bright);
+}
+.acard blockquote{color:var(--dim-light);font-size:.93rem;line-height:1.65}
+.pbs{display:flex;gap:1.3rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--hair)}
+.pbs div{min-width:0}
+.pbs .v{font-family:var(--f-cond);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.pbs .k{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-light);font-family:var(--f-cond)}
+
+/* ============ CARRERAS ============ */
+.races{background:var(--charcoal)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.chip{
+  font-family:var(--f-cond);font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:.55rem 1.1rem;border-radius:100px;border:1px solid var(--hair);
+  color:var(--dim-light);transition:all .25s ease;
+}
+.chip:hover{color:var(--ink-light);border-color:rgba(247,246,243,.4)}
+.chip[aria-pressed="true"]{background:var(--gold-bright);color:var(--ink-dark);border-color:var(--gold-bright)}
+.race-list{display:grid;gap:1rem}
+.race{
+  display:grid;grid-template-columns:auto 1fr auto;gap:clamp(1rem,3vw,2.4rem);
+  align-items:center;background:var(--black);
+  border:1px solid var(--hair);border-left:3px solid var(--magenta);
+  border-radius:14px;padding:1.4rem clamp(1.1rem,2.5vw,1.8rem);
+  transition:transform .3s cubic-bezier(.2,.8,.3,1),border-color .3s ease,opacity .35s ease;
+}
+.race:hover{transform:translateX(8px);border-left-color:var(--gold-bright)}
+.race[hidden]{display:none}
+.race .when{text-align:center;min-width:64px}
+.race .when .d{font-family:var(--f-display);font-size:2rem;line-height:.9;font-variant-numeric:tabular-nums}
+.race .when .m{font-family:var(--f-cond);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-bright)}
+.race h3{font-family:var(--f-display);font-size:1.35rem;text-transform:uppercase;line-height:1.05}
+.race .loc{font-size:.85rem;color:var(--dim-light);margin-top:.25rem}
+.countdown{display:flex;gap:.85rem;font-variant-numeric:tabular-nums}
+.countdown div{text-align:center;min-width:42px}
+.countdown .v{font-family:var(--f-cond);font-size:1.25rem;line-height:1}
+.countdown .k{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-light);font-family:var(--f-cond)}
+@media(max-width:760px){
+  .race{grid-template-columns:auto 1fr;row-gap:1rem}
+  .countdown{grid-column:1/-1}
+}
+
+/* ============ JOIN ============ */
+.join{background:var(--black)}
+.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3.5rem);align-items:start}
+@media(max-width:860px){.join-grid{grid-template-columns:1fr}}
+.form{display:grid;gap:1.1rem}
+.field label{
+  display:block;font-family:var(--f-cond);font-size:.74rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim-light);margin-bottom:.45rem;
+}
+.field input,.field select{
+  width:100%;padding:.9rem 1rem;background:var(--charcoal);
+  border:1px solid var(--hair);border-radius:10px;color:var(--ink-light);
+  font-family:var(--f-body);font-size:.95rem;transition:border-color .25s ease,background .25s ease;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold-bright);background:#191A20}
+.field.bad input,.field.bad select{border-color:var(--magenta)}
+.err{color:#FF7BA8;font-size:.78rem;margin-top:.35rem;display:none}
+.field.bad .err{display:block}
+.chip-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip-row .chip[aria-pressed="true"]{background:var(--magenta);color:var(--ink-light);border-color:var(--magenta)}
+.submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7rem;
+  background:var(--gold-bright);color:var(--ink-dark);
+  font-family:var(--f-cond);font-weight:600;font-size:.92rem;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:1.05rem;border-radius:100px;margin-top:.4rem;
+  transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s ease;
+}
+.submit:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(229,185,60,.28)}
+.summary{
+  background:var(--charcoal);border:1px solid var(--hair);border-radius:18px;
+  padding:1.8rem;position:sticky;top:6rem;
+}
+.summary h3{font-family:var(--f-display);font-size:1.5rem;text-transform:uppercase;margin-bottom:1.2rem}
+.summary dl{display:grid;gap:.1rem}
+.summary .row{
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:.8rem 0;border-top:1px solid var(--hair);
+}
+.summary dt{font-family:var(--f-cond);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-light)}
+.summary dd{font-size:.94rem;font-weight:500;text-align:right}
+.summary dd.empty{color:rgba(247,246,243,.3);font-weight:400}
+.wa{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  margin-top:1.4rem;padding:.9rem;border-radius:100px;
+  border:1px solid var(--hair);text-decoration:none;
+  font-family:var(--f-cond);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;
+  transition:border-color .25s ease,background .25s ease;
+}
+.wa:hover{border-color:var(--gold-bright);background:rgba(229,185,60,.08)}
+.done{
+  background:linear-gradient(135deg,var(--gold-deep),var(--magenta));
+  border-radius:18px;padding:2.4rem;text-align:center;animation:fadeUp .5s ease;
+}
+.done h3{font-family:var(--f-display);font-size:2rem;text-transform:uppercase;margin-bottom:.6rem}
+.done p{color:rgba(247,246,243,.9)}
+
+/* ============ FOOTER ============ */
+footer{background:var(--black);border-top:1px solid var(--hair)}
+.foot{
+  max-width:1280px;margin:0 auto;padding:3rem clamp(1.2rem,5vw,3rem);
+  display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center;
+}
+.foot-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+.foot a{
+  font-family:var(--f-cond);font-size:.78rem;letter-spacing:.15em;
+  text-transform:uppercase;text-decoration:none;color:var(--dim-light);
+  transition:color .25s ease;
+}
+.foot a:hover{color:var(--gold-bright)}
+.foot small{color:rgba(247,246,243,.38);font-size:.8rem}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><i id="bar"></i></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <i class="mk" aria-hidden="true"></i>
+    TRIPOWER
+  </a>
+  <ul class="nav-links">
+    <li><a href="#stage">Disciplinas</a></li>
+    <li><a href="#modalidad">Entrenamiento</a></li>
+    <li><a href="#atletas">Atletas</a></li>
+    <li><a href="#carreras">Carreras</a></li>
+  </ul>
+  <a class="nav-cta" href="#unete"><span>Únete al team</span>
+    <i class="mk" style="width:12px;height:12px" aria-hidden="true"></i>
+  </a>
+</nav>
+
+<!-- ============ STAGE ============ -->
+<section class="stage" id="stage" aria-label="Disciplinas TriPower">
+  <div class="stage-sticky">
+    <div class="panels" id="panels">
+
+      <!-- 01 -->
+      <article class="panel" data-nav-ink="#F7F6F3" style="--bg:#0B0B0D;--ink:#F7F6F3;--dim:rgba(247,246,243,.62);--pill-bg:#E5B93C;--pill-ink:#0B0B0D;--ghost:rgba(247,246,243,.045);--hairline:rgba(247,246,243,.18)">
+        <div class="ghost">POWER</div>
+        <div class="panel-inner">
+          <div class="mark-wrap">
+            <div class="medallion">
+              <svg viewBox="0 0 200 200" role="img" aria-label="Emblema TriPower Chile">
+                <defs>
+                  <linearGradient id="ring1" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#F0A22E"/><stop offset="50%" stop-color="#E4386F"/><stop offset="100%" stop-color="#B0175A"/>
+                  </linearGradient>
+                  <path id="ringpath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+                </defs>
+                <circle cx="100" cy="100" r="88" fill="none" stroke="url(#ring1)" stroke-width="4"/>
+                <circle cx="100" cy="100" r="80" fill="#0B0B0D"/>
+                <g class="ring-text" style="transform-origin:100px 100px">
+                  <text fill="#C9A227" font-family="Oswald, sans-serif" font-size="13" letter-spacing="5.4">
+                    <textPath href="#ringpath" startOffset="0">TRIATLON · TEAM · CHILE · TRIATLON · TEAM · CHILE ·</textPath>
+                  </text>
+                </g>
+              </svg>
+              <i class="mk mk-big" style="color:#C9A227" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="eyebrow"><span class="idx">01</span> Talca · Maule · Chile</p>
+            <h1>Entrenamos<br>para ir <em>más allá</em><br>de los límites</h1>
+            <p class="lede">Un equipo, tres disciplinas, un objetivo. Natación, ciclismo y running con planificación real, coaches presentes y una comunidad que empuja.</p>
+            <div class="meta"><span>Presencial</span><span>Online</span><span>Todos los niveles</span></div>
+            <a class="pill" href="#unete">Únete al team
+              <i class="mk bolt" style="width:14px;height:14px" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 NATACIÓN -->
+      <article class="panel" data-nav-ink="#0B0B0D" style="--bg:#C9A227;--ink:#0B0B0D;--dim:rgba(11,11,13,.68);--pill-bg:#0B0B0D;--pill-ink:#C9A227;--ghost:rgba(11,11,13,.08);--hairline:rgba(11,11,13,.25)">
+        <div class="ghost">SWIM</div>
+        <div class="panel-inner">
+          <div class="mark-wrap">
+            <div class="medallion">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="#0B0B0D" stroke-width="3" opacity=".45"/>
+                <circle cx="100" cy="100" r="80" fill="#0B0B0D"/>
+                <g class="ring-text" style="transform-origin:100px 100px">
+                  <text fill="#C9A227" font-family="Oswald, sans-serif" font-size="13" letter-spacing="5.4">
+                    <textPath href="#ringpath" startOffset="0">NATACION · TECNICA · RESISTENCIA · NATACION · TECNICA ·</textPath>
+                  </text>
+                </g>
+              </svg>
+              <i class="mk mk-big" style="color:#C9A227" aria-hidden="true"></i>
+              <div class="badge">
+                <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#C9A227" stroke-width="8" stroke-linecap="round">
+                  <path d="M8 30c11-12 22-12 33 0s22 12 33 0"/><path d="M8 52c11-12 22-12 33 0s22 12 33 0"/><path d="M8 74c11-12 22-12 33 0s22 12 33 0"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="eyebrow"><span class="idx">02</span> Disciplina</p>
+            <h2>Natación</h2>
+            <p class="lede">Técnica antes que volumen. Trabajamos posición, entrada de mano y patada hasta que nadar deje de costar, y después construimos resistencia sobre esa base.</p>
+            <div class="meta"><span>Piscina</span><span>Aguas abiertas</span><span>Video-análisis</span></div>
+            <a class="pill" href="#modalidad">Ver planes
+              <i class="mk bolt" style="width:14px;height:14px" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 CICLISMO -->
+      <article class="panel" data-nav-ink="#F7F6F3" style="--bg:#15161B;--ink:#F7F6F3;--dim:rgba(247,246,243,.62);--pill-bg:#E5B93C;--pill-ink:#0B0B0D;--ghost:rgba(247,246,243,.05);--hairline:rgba(247,246,243,.18)">
+        <div class="ghost">BIKE</div>
+        <div class="panel-inner">
+          <div class="mark-wrap">
+            <div class="medallion">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="#E5B93C" stroke-width="3" opacity=".5"/>
+                <circle cx="100" cy="100" r="80" fill="#0B0B0D"/>
+                <g class="ring-text" style="transform-origin:100px 100px">
+                  <text fill="#E5B93C" font-family="Oswald, sans-serif" font-size="13" letter-spacing="5.4">
+                    <textPath href="#ringpath" startOffset="0">CICLISMO · POTENCIA · RUTA · CICLISMO · POTENCIA · RUTA ·</textPath>
+                  </text>
+                </g>
+              </svg>
+              <i class="mk mk-big" style="color:#E5B93C" aria-hidden="true"></i>
+              <div class="badge">
+                <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#E5B93C" stroke-width="7">
+                  <circle cx="24" cy="68" r="20"/><circle cx="76" cy="68" r="20"/>
+                  <path d="M24 68 L46 32 L70 68 M46 32 L64 32" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="eyebrow"><span class="idx">03</span> Disciplina</p>
+            <h2>Ciclismo</h2>
+            <p class="lede">Salidas de ruta, trabajo de potencia por zonas y rodillo estructurado para el invierno del Maule. Cada sesión tiene un porqué y un número.</p>
+            <div class="meta"><span>Ruta</span><span>MTB</span><span>Rodillo</span><span>Zonas de potencia</span></div>
+            <a class="pill" href="#modalidad">Ver planes
+              <i class="mk bolt" style="width:14px;height:14px" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 RUNNING -->
+      <article class="panel" data-nav-ink="#F7F6F3" style="--bg:#B0175A;--ink:#F7F6F3;--dim:rgba(247,246,243,.75);--pill-bg:#F7F6F3;--pill-ink:#B0175A;--ghost:rgba(247,246,243,.09);--hairline:rgba(247,246,243,.3)">
+        <div class="ghost">RUN</div>
+        <div class="panel-inner">
+          <div class="mark-wrap">
+            <div class="medallion">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="#F7F6F3" stroke-width="3" opacity=".55"/>
+                <circle cx="100" cy="100" r="80" fill="#0B0B0D"/>
+                <g class="ring-text" style="transform-origin:100px 100px">
+                  <text fill="#F7F6F3" font-family="Oswald, sans-serif" font-size="13" letter-spacing="5.4">
+                    <textPath href="#ringpath" startOffset="0">RUNNING · RITMO · UMBRAL · RUNNING · RITMO · UMBRAL ·</textPath>
+                  </text>
+                </g>
+              </svg>
+              <i class="mk mk-big" style="color:#F7F6F3" aria-hidden="true"></i>
+              <div class="badge">
+                <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#F7F6F3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 24 L44 50 L16 76"/><path d="M50 24 L78 50 L50 76"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="eyebrow"><span class="idx">04</span> Disciplina</p>
+            <h2>Running</h2>
+            <p class="lede">De la primera corrida de 5K a la maratón. Series en pista, fondos progresivos y control de ritmos para que el cuerpo aprenda a sostener.</p>
+            <div class="meta"><span>5K a maratón</span><span>Pista</span><span>Trail</span></div>
+            <a class="pill" href="#modalidad">Ver planes
+              <i class="mk bolt" style="width:14px;height:14px" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 TRIATLÓN -->
+      <article class="panel" data-nav-ink="#F7F6F3" style="--bg:#6E5310;--ink:#F7F6F3;--dim:rgba(247,246,243,.72);--pill-bg:#E5B93C;--pill-ink:#0B0B0D;--ghost:rgba(247,246,243,.075);--hairline:rgba(247,246,243,.26)">
+        <div class="ghost">TRI</div>
+        <div class="panel-inner">
+          <div class="mark-wrap">
+            <div class="medallion">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="#E5B93C" stroke-width="3" opacity=".6"/>
+                <circle cx="100" cy="100" r="80" fill="#0B0B0D"/>
+                <g class="ring-text" style="transform-origin:100px 100px">
+                  <text fill="#E5B93C" font-family="Oswald, sans-serif" font-size="13" letter-spacing="5.4">
+                    <textPath href="#ringpath" startOffset="0">SWIM · BIKE · RUN · SWIM · BIKE · RUN · SWIM · BIKE · RUN ·</textPath>
+                  </text>
+                </g>
+              </svg>
+              <i class="mk mk-big" style="color:#E5B93C" aria-hidden="true"></i>
+              <div class="badge">
+                <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#E5B93C" stroke-width="7">
+                  <circle cx="30" cy="40" r="22"/><circle cx="70" cy="40" r="22"/><circle cx="50" cy="70" r="22"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="eyebrow"><span class="idx">05</span> Disciplina</p>
+            <h2>Triatlón</h2>
+            <p class="lede">Las tres juntas, más lo que nadie ve: transiciones, nutrición y cabeza. Preparamos desde sprint hasta media distancia con calendario propio.</p>
+            <div class="meta"><span>Sprint</span><span>Olímpico</span><span>70.3</span><span>Transiciones</span></div>
+            <a class="pill" href="#carreras">Ver calendario
+              <i class="mk bolt" style="width:14px;height:14px" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 ESCUELA -->
+      <article class="panel" data-nav-ink="#F7F6F3" style="--bg:#0B0B0D;--ink:#F7F6F3;--dim:rgba(247,246,243,.62);--pill-bg:#E4386F;--pill-ink:#F7F6F3;--ghost:rgba(228,56,111,.09);--hairline:rgba(247,246,243,.18)">
+        <div class="ghost">ESCUELA</div>
+        <div class="panel-inner">
+          <div class="mark-wrap">
+            <div class="medallion">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="url(#ring1)" stroke-width="4"/>
+                <circle cx="100" cy="100" r="80" fill="#0B0B0D"/>
+                <g class="ring-text" style="transform-origin:100px 100px">
+                  <text fill="#E4386F" font-family="Oswald, sans-serif" font-size="13" letter-spacing="5.4">
+                    <textPath href="#ringpath" startOffset="0">ESCUELA DE TRIATLON · FORMACION · ESCUELA DE TRIATLON ·</textPath>
+                  </text>
+                </g>
+              </svg>
+              <i class="mk mk-big" style="color:#E4386F" aria-hidden="true"></i>
+              <div class="badge">
+                <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#E4386F" stroke-width="8">
+                  <circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="15"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <p class="eyebrow"><span class="idx">06</span> Programa</p>
+            <h2>Escuela de<br>triatlón</h2>
+            <p class="lede">Para quien parte de cero y para quien quiere competir. Grupos por nivel, progresión por bloques y evaluación cada ocho semanas.</p>
+            <div class="meta"><span>Desde 8 años</span><span>Grupos por nivel</span><span>Evaluación periódica</span></div>
+            <a class="pill" href="#unete">Postular
+              <i class="mk bolt" style="width:14px;height:14px" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="stage-ui">
+      <div class="dots" id="dots" role="tablist" aria-label="Ir a panel"></div>
+      <span class="hint">Scroll para avanzar</span>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Panel anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="arrow" id="next" aria-label="Panel siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mtrack"></div>
+</div>
+
+<!-- ============ MODALIDAD ============ -->
+<section class="mode" id="modalidad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">
+        <i class="mk" style="width:12px;height:12px" aria-hidden="true"></i>
+        Entrenamiento sin distancias
+      </p>
+      <h2>Entrena con TriPower<br>estés donde estés</h2>
+      <p>Dos formas de estar en el equipo. La planificación es la misma; lo que cambia es dónde te encontramos.</p>
+    </div>
+
+    <div class="switch reveal" role="tablist" aria-label="Modalidad de entrenamiento">
+      <span class="thumb" id="thumb"></span>
+      <button role="tab" aria-selected="true" data-mode="presencial">Presencial</button>
+      <button role="tab" aria-selected="false" data-mode="online">Online</button>
+    </div>
+
+    <div class="mode-grid">
+      <div class="mode-panel" id="modePanel"></div>
+      <div class="mode-stats reveal" id="modeStats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATLETAS ============ -->
+<section class="athletes" id="atletas">
+  <div class="wrap">
+    <div class="rail-head reveal">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="sec-eyebrow">
+          <i class="mk" style="width:12px;height:12px" aria-hidden="true"></i>
+          El team
+        </p>
+        <h2>Quiénes empujan</h2>
+      </div>
+      <div class="arrows" style="color:var(--ink-light)">
+        <button class="arrow" id="aprev" aria-label="Atletas anteriores">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="arrow" id="anext" aria-label="Más atletas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<!-- ============ CARRERAS ============ -->
+<section class="races" id="carreras">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">
+        <i class="mk" style="width:12px;height:12px" aria-hidden="true"></i>
+        Calendario
+      </p>
+      <h2>Próximas carreras</h2>
+      <p>Filtra por disciplina. El reloj corre desde ahora hasta la línea de partida.</p>
+    </div>
+    <div class="chips" id="raceFilters" role="group" aria-label="Filtrar por disciplina"></div>
+    <div class="race-list" id="raceList"></div>
+  </div>
+</section>
+
+<!-- ============ ÚNETE ============ -->
+<section class="join" id="unete">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">
+        <i class="mk" style="width:12px;height:12px" aria-hidden="true"></i>
+        Únete
+      </p>
+      <h2>Este no es sólo<br>un lugar donde entreno.<br>Es mi equipo.</h2>
+      <p>Cuéntanos dónde estás parado y te respondemos con el plan que corresponde.</p>
+    </div>
+
+    <div class="join-grid">
+      <form class="form reveal" id="joinForm" novalidate>
+        <div class="field" data-field="nombre">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre y apellido">
+          <p class="err">Necesitamos tu nombre para responderte.</p>
+        </div>
+        <div class="field" data-field="fono">
+          <label for="fono">WhatsApp</label>
+          <input id="fono" name="fono" type="tel" autocomplete="tel" placeholder="+56 9 ...">
+          <p class="err">Escribe un número de contacto válido.</p>
+        </div>
+        <div class="field" data-field="nivel">
+          <label for="nivel">Nivel actual</label>
+          <select id="nivel" name="nivel">
+            <option value="">Selecciona tu nivel</option>
+            <option>Parto de cero</option>
+            <option>Entreno por mi cuenta</option>
+            <option>Ya competí antes</option>
+            <option>Compito federado</option>
+          </select>
+          <p class="err">Elige el nivel que más se te parezca.</p>
+        </div>
+        <div class="field" data-field="disciplina">
+          <label>Qué te interesa</label>
+          <div class="chip-row" id="discChips" role="group" aria-label="Disciplina de interés"></div>
+          <p class="err">Marca al menos una disciplina.</p>
+        </div>
+        <div class="field" data-field="modalidad">
+          <label>Modalidad</label>
+          <div class="chip-row" id="modChips" role="group" aria-label="Modalidad"></div>
+          <p class="err">Presencial u online.</p>
+        </div>
+        <button class="submit" type="submit">Enviar solicitud
+          <i class="mk" style="width:14px;height:14px" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <aside class="summary reveal" id="summary">
+        <h3>Tu solicitud</h3>
+        <dl id="summaryList"></dl>
+        <a class="wa" href="https://wa.me/56900000000" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6 0a6.6 6.6 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2a.5.5 0 000-.5c0-.1-.6-1.4-.8-1.9s-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c2.1.8 2.1.6 2.5.5a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.1-1.2z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <a class="brand" href="#top" style="color:var(--ink-light)">
+      <i class="mk" aria-hidden="true"></i>
+      TRIPOWER
+    </a>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/tripowerchile/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#modalidad">Entrenamiento</a>
+      <a href="#carreras">Carreras</a>
+      <a href="#unete">Únete</a>
+    </div>
+    <small>Talca · Maule · Chile — Entrenemos juntos, presencial o a distancia.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ====================== TU LOGO ======================
+     Para cambiar TODOS los rayos del sitio por tu imagen:
+
+       1. Deja el archivo junto a index.html con el nombre  logo.png
+          (sirve .png, .svg o .webp con fondo transparente)
+       2. Listo. Si el archivo no existe, se usa el rayo por defecto.
+
+     Si tu archivo se llama distinto, cambia src aquí abajo.
+
+     mode:'mask'   la imagen toma el color de cada seccion (recomendado:
+                   funciona sobre fondo negro, dorado, blanco y magenta)
+     mode:'color'  la imagen se ve con sus propios colores
+  ====================================================== */
+  const LOGO = { src:'logo.png', mode:'mask' };
+
+  if (LOGO.src){
+    const probe = new Image();
+    probe.onload = function(){
+      // el navegador bloquea las mascaras con archivo externo al abrir el html
+      // con doble clic (file://). Ahi se muestra la imagen tal cual; una vez
+      // publicada en GitHub Pages vuelve al modo elegido.
+      const modo = (LOGO.mode === 'mask' && location.protocol === 'file:') ? 'color' : LOGO.mode;
+      document.documentElement.style.setProperty('--logo', 'url("' + LOGO.src + '")');
+      document.documentElement.setAttribute('data-logo', modo);
+      const fav = document.querySelector('link[rel="icon"]');
+      if (fav){ fav.type = ''; fav.href = LOGO.src; }
+    };
+    probe.src = LOGO.src;
+  }
+
+  /* ---------- STAGE: scroll-driven horizontal panels ---------- */
+  const stage   = document.getElementById('stage');
+  const sticky  = stage.querySelector('.stage-sticky');
+  const panelsEl= document.getElementById('panels');
+  const panels  = Array.from(panelsEl.children);
+  const N       = panels.length;
+  const nav     = document.getElementById('nav');
+  const dotsEl  = document.getElementById('dots');
+  const bar     = document.getElementById('bar');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+
+  panels.forEach((p,i)=>{ p.style.zIndex = String(i); });
+
+  // dots
+  panels.forEach((p,i)=>{
+    const b=document.createElement('button');
+    b.className='dot'; b.type='button'; b.setAttribute('role','tab');
+    b.setAttribute('aria-label','Panel '+(i+1));
+    b.addEventListener('click',()=>goTo(i));
+    dotsEl.appendChild(b);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  let jack = false, vh = 0, stepPx = 0, W = 0, active = 0, lastW = 0, lastH = 0;
+
+  const PEEK = d => Math.min(112, W * 0.11) * Math.pow(0.55, d - 1);
+
+  function layout(){
+    // el scroll horizontal por scroll vertical va en escritorio Y en celular.
+    // sólo se cae al carrusel nativo si el sistema pide menos movimiento.
+    jack = !reduce;
+    stage.classList.toggle('static', !jack);
+    // clientHeight del sticky = 100svh: no cambia cuando aparece/desaparece
+    // la barra del navegador en el celular, así el scroll no da saltos.
+    vh = sticky.clientHeight || window.innerHeight;
+    W  = sticky.clientWidth  || window.innerWidth;
+    // en pantallas angostas cada panel avanza en menos scroll
+    stepPx = W < 760 ? Math.round(vh * 0.72) : vh;
+    if (jack){
+      stage.style.height = ((N - 1) * stepPx + vh) + 'px';
+    } else {
+      stage.style.height = '';
+      panels.forEach(p=>{ p.style.transform=''; p.querySelector('.panel-inner').style.transform=''; p.querySelector('.panel-inner').style.opacity=''; });
+    }
+    lastW = window.innerWidth; lastH = window.innerHeight;
+    render();
+  }
+
+  function setActive(i){
+    if (i === active) return;
+    active = i;
+    dots.forEach((d,k)=>d.setAttribute('aria-current', k===i ? 'true':'false'));
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === N-1;
+    const ink = panels[i].dataset.navInk || '#F7F6F3';
+    document.documentElement.style.setProperty('--nav-ink', ink);
+  }
+
+  function render(){
+    // progress bar (whole document)
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+
+    if (!jack){
+      // static mode: derive active from horizontal scroll of the rail
+      const i = Math.round(panelsEl.scrollLeft / Math.max(panelsEl.clientWidth,1));
+      setActive(Math.min(Math.max(i,0), N-1));
+      if (window.scrollY > stage.offsetTop + stage.offsetHeight - 120){
+        document.documentElement.style.setProperty('--nav-ink','#F7F6F3');
+      }
+      return;
+    }
+
+    const top = stage.getBoundingClientRect().top;
+    const scrolled = Math.min(Math.max(-top, 0), (N - 1) * stepPx);
+    const p = scrolled / stepPx;
+    const par = W < 760 ? 0.16 : 0.28;   // parallax interior más suave en celular
+
+    for (let i = 0; i < N; i++){
+      const d = i - p;
+      let x;
+      if (d <= 0)      x = 0;
+      else if (d <= 1) x = d * (W - PEEK(1));
+      else             x = W - PEEK(d);
+
+      panels[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+
+      const inner = panels[i].firstElementChild.nextElementSibling; // .panel-inner
+      const cover = Math.min(Math.max(p - i, 0), 1);
+      inner.style.transform = 'translate3d(' + (-cover * W * par).toFixed(1) + 'px,0,0)';
+      inner.style.opacity = String(1 - cover * 0.55);
+
+      const ghost = panels[i].firstElementChild;
+      ghost.style.transform = 'translate3d(' + (-cover * W * 0.12).toFixed(1) + 'px,0,0)';
+    }
+
+    setActive(Math.min(Math.max(Math.round(p), 0), N - 1));
+
+    // past the stage → light ink on dark sections
+    if (top + stage.offsetHeight < window.innerHeight * 0.6){
+      document.documentElement.style.setProperty('--nav-ink','#F7F6F3');
+    }
+  }
+
+  function goTo(i){
+    i = Math.min(Math.max(i,0), N-1);
+    if (jack){
+      window.scrollTo({ top: stage.offsetTop + i * stepPx, behavior: reduce ? 'auto' : 'smooth' });
+    } else {
+      panelsEl.scrollTo({ left: i * panelsEl.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  prevBtn.addEventListener('click',()=>goTo(active-1));
+  nextBtn.addEventListener('click',()=>goTo(active+1));
+  panelsEl.addEventListener('scroll',()=>{ if(!jack) queue(); }, {passive:true});
+
+  let ticking = false;
+  function queue(){ if(!ticking){ ticking = true; requestAnimationFrame(()=>{ render(); ticking=false; }); } }
+  window.addEventListener('scroll', queue, {passive:true});
+  // en el celular la barra del navegador cambia innerHeight al hacer scroll;
+  // ignoramos esos cambios chicos para que el slider no se recalcule solo.
+  window.addEventListener('resize', ()=>{
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < 150){ lastH = h; return; }
+    layout();
+  });
+  window.addEventListener('orientationchange', ()=>setTimeout(layout, 250));
+  layout(); setActive(0); dots[0].setAttribute('aria-current','true'); prevBtn.disabled = true;
+
+  /* ---------- MARQUEE ---------- */
+  const bolt = '<i class="mk" style="width:13px;height:13px" aria-hidden="true"></i>';
+  const words = ['SWIM','BIKE','RUN','TRIATLÓN','PRESENCIAL','ONLINE','TODOS LOS NIVELES','TALCA'];
+  const unit = words.map(w => '<span>'+w+bolt+'</span>').join('');
+  document.getElementById('mtrack').innerHTML = unit + unit;
+
+  /* ---------- MODALIDAD ---------- */
+  const MODES = {
+    presencial:{
+      title:'Presencial en Talca',
+      lede:'Nos vemos en la piscina, en la ruta y en la pista. Entrenas acompañado, con corrección en el momento y un grupo que te espera.',
+      items:[
+        ['Sesiones grupales semanales','Natación, ciclismo y running con horarios fijos'],
+        ['Corrección técnica en vivo','El coach ve lo que haces y lo arregla ahí mismo'],
+        ['Salidas de ruta los fines de semana','Grupos separados por ritmo'],
+        ['Comunidad real','Gente que te escribe cuando faltas']
+      ],
+      stats:[['6','sesiones por semana'],['3','disciplinas'],['4','grupos por nivel'],['1','equipo']]
+    },
+    online:{
+      title:'Online, donde estés',
+      lede:'La misma planificación, entregada a distancia. Tú pones el lugar; nosotros el plan, el seguimiento y la corrección por video.',
+      items:[
+        ['Plan semanal personalizado','Ajustado a tus días, tu material y tu calendario'],
+        ['Seguimiento por plataforma','Revisamos cada sesión que subes'],
+        ['Video-análisis de técnica','Grabas, mandas, te devolvemos correcciones'],
+        ['Contacto directo con el coach','Sin intermediarios ni respuestas automáticas']
+      ],
+      stats:[['24/7','acceso al plan'],['1:1','con tu coach'],['∞','ubicación'],['8','semanas por bloque']]
+    }
+  };
+  const switchEl = document.querySelector('.switch');
+  const thumb    = document.getElementById('thumb');
+  const modeBtns = Array.from(switchEl.querySelectorAll('button'));
+  const modePanel= document.getElementById('modePanel');
+  const modeStats= document.getElementById('modeStats');
+  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+
+  function paintMode(key){
+    const m = MODES[key];
+    modePanel.innerHTML =
+      '<div class="fade-swap"><h3>'+m.title+'</h3><p>'+m.lede+'</p><ul class="mode-list">' +
+      m.items.map(it=>'<li>'+check+'<span><b>'+it[0]+'</b><small>'+it[1]+'</small></span></li>').join('') +
+      '</ul></div>';
+    modeStats.innerHTML = m.stats.map(s=>'<div class="stat fade-swap"><div class="n">'+s[0]+'</div><div class="l">'+s[1]+'</div></div>').join('');
+  }
+  function moveThumb(btn){
+    thumb.style.width = btn.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + (btn.offsetLeft - 5) + 'px)';
+  }
+  modeBtns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      modeBtns.forEach(b=>b.setAttribute('aria-selected', String(b===btn)));
+      moveThumb(btn); paintMode(btn.dataset.mode);
+    });
+  });
+  paintMode('presencial');
+  requestAnimationFrame(()=>moveThumb(modeBtns[0]));
+  window.addEventListener('resize',()=>moveThumb(modeBtns.find(b=>b.getAttribute('aria-selected')==='true')));
+
+  /* ---------- ATLETAS ---------- */
+  const ATHLETES = [
+    {n:'Camila R.', s:'Triatlón · Olímpico', c:'#E4386F', q:'Llegué sin saber nadar de frente. Dos temporadas después terminé mi primer olímpico sin caminar en el running.', pb:[['00:28','5K'],['1:12','40K bici']]},
+    {n:'Matías V.', s:'Ciclismo · Ruta', c:'#E5B93C', q:'Dejé de salir a pedalear a lo que saliera. Ahora cada sesión tiene un número y los números subieron.', pb:[['265W','FTP'],['4:02','Subida']]},
+    {n:'Paula O.',  s:'Running · Fondo', c:'#F7F6F3', q:'Entreno online desde Curicó y el seguimiento es igual de cercano que si estuviera en el grupo de Talca.', pb:[['1:38','21K'],['3:34','42K']]},
+    {n:'Diego S.',  s:'Natación · Aguas abiertas', c:'#C9A227', q:'El video-análisis fue lo que cambió todo. Ver mi brazada me ahorró dos años de nadar mal.', pb:[['1:32','100m'],['26:10','1.5K']]},
+    {n:'Ignacia M.',s:'Triatlón · 70.3', c:'#B0175A', q:'Lo que más rescato son las transiciones. Nadie las entrena y ahí se te va la carrera.', pb:[['5:41','70.3'],['2:05','90K bici']]}
+  ];
+  const rail = document.getElementById('rail');
+  rail.innerHTML = ATHLETES.map(a=>
+    '<article class="acard">' +
+      '<div class="avatar"><svg viewBox="0 0 200 200" aria-hidden="true">' +
+        '<circle cx="100" cy="100" r="94" fill="none" stroke="'+a.c+'" stroke-width="7"/>' +
+        '<circle cx="100" cy="100" r="86" fill="#0B0B0D"/>' +
+      '</svg><i class="mk" style="color:'+a.c+'" aria-hidden="true"></i></div>' +
+      '<div><h3>'+a.n+'</h3><p class="spec">'+a.s+'</p></div>' +
+      '<blockquote>“'+a.q+'”</blockquote>' +
+      '<div class="pbs">' + a.pb.map(p=>'<div><div class="v">'+p[0]+'</div><div class="k">'+p[1]+'</div></div>').join('') + '</div>' +
+    '</article>'
+  ).join('');
+
+  // drag to scroll
+  let down=false, startX=0, startL=0, moved=0;
+  rail.addEventListener('pointerdown', e=>{
+    if (e.pointerType !== 'mouse') return;   // en touch manda el scroll nativo
+    down=true; moved=0; startX=e.clientX; startL=rail.scrollLeft;
+    rail.classList.add('dragging'); rail.setPointerCapture(e.pointerId);
+  });
+  rail.addEventListener('pointermove', e=>{
+    if(!down) return;
+    const dx = e.clientX - startX; moved = Math.abs(dx);
+    rail.scrollLeft = startL - dx;
+  });
+  const release = e=>{ if(!down) return; down=false; rail.classList.remove('dragging'); };
+  rail.addEventListener('pointerup', release);
+  rail.addEventListener('pointercancel', release);
+  const step = ()=> rail.querySelector('.acard').offsetWidth + 19;
+  document.getElementById('aprev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));
+  document.getElementById('anext').addEventListener('click',()=>rail.scrollBy({left: step(),behavior:reduce?'auto':'smooth'}));
+
+  /* ---------- CARRERAS ---------- */
+  const RACES = [
+    {d:'2026-09-20T09:00:00-03:00', n:'Triatlón Sprint Talca',        l:'Talca, Maule',      t:'triatlon', dist:'750 m · 20 K · 5 K'},
+    {d:'2026-10-11T08:30:00-03:00', n:'Corrida Ciudad de Curicó 10K', l:'Curicó, Maule',     t:'running',  dist:'10 K asfalto'},
+    {d:'2026-11-08T08:00:00-03:00', n:'Gran Fondo Valle del Maule',   l:'San Clemente',      t:'ciclismo', dist:'120 K ruta'},
+    {d:'2026-12-06T07:30:00-03:00', n:'Travesía Lago Vichuquén',      l:'Vichuquén, Maule',  t:'natacion', dist:'2 K aguas abiertas'},
+    {d:'2027-01-17T07:00:00-03:00', n:'Triatlón Olímpico Costa Maule',l:'Constitución',      t:'triatlon', dist:'1.5 K · 40 K · 10 K'}
+  ];
+  const MONTHS = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  const FILTERS = [['todas','Todas'],['natacion','Natación'],['ciclismo','Ciclismo'],['running','Running'],['triatlon','Triatlón']];
+  const raceList = document.getElementById('raceList');
+  const filtersEl= document.getElementById('raceFilters');
+
+  filtersEl.innerHTML = FILTERS.map(([v,l],i)=>
+    '<button class="chip" type="button" data-f="'+v+'" aria-pressed="'+(i===0)+'">'+l+'</button>').join('');
+
+  raceList.innerHTML = RACES.map((r,i)=>{
+    const dt = new Date(r.d);
+    return '<article class="race reveal" data-t="'+r.t+'" data-when="'+r.d+'">' +
+      '<div class="when"><div class="d">'+String(dt.getDate()).padStart(2,'0')+'</div><div class="m">'+MONTHS[dt.getMonth()]+' '+dt.getFullYear()+'</div></div>' +
+      '<div><h3>'+r.n+'</h3><p class="loc">'+r.l+' · '+r.dist+'</p></div>' +
+      '<div class="countdown" id="cd'+i+'"></div>' +
+    '</article>';
+  }).join('');
+
+  filtersEl.addEventListener('click', e=>{
+    const btn = e.target.closest('.chip'); if(!btn) return;
+    Array.from(filtersEl.children).forEach(b=>b.setAttribute('aria-pressed', String(b===btn)));
+    const f = btn.dataset.f;
+    raceList.querySelectorAll('.race').forEach(el=>{
+      el.hidden = !(f==='todas' || el.dataset.t===f);
+    });
+  });
+
+  function tick(){
+    raceList.querySelectorAll('.race').forEach((el,i)=>{
+      const target = new Date(el.dataset.when).getTime();
+      let ms = target - Date.now();
+      const box = document.getElementById('cd'+i);
+      if (ms <= 0){ box.innerHTML = '<div><div class="v">¡HOY!</div><div class="k">a correr</div></div>'; return; }
+      const s = Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=s%60;
+      box.innerHTML =
+        '<div><div class="v">'+d+'</div><div class="k">días</div></div>' +
+        '<div><div class="v">'+String(h).padStart(2,'0')+'</div><div class="k">hrs</div></div>' +
+        '<div><div class="v">'+String(m).padStart(2,'0')+'</div><div class="k">min</div></div>' +
+        '<div><div class="v">'+String(sec).padStart(2,'0')+'</div><div class="k">seg</div></div>';
+    });
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- FORM ---------- */
+  const DISC = ['Natación','Ciclismo','Running','Triatlón','Escuela'];
+  const MOD  = ['Presencial','Online'];
+  const discChips = document.getElementById('discChips');
+  const modChips  = document.getElementById('modChips');
+  discChips.innerHTML = DISC.map(d=>'<button class="chip" type="button" aria-pressed="false">'+d+'</button>').join('');
+  modChips.innerHTML  = MOD.map(d=>'<button class="chip" type="button" aria-pressed="false">'+d+'</button>').join('');
+
+  discChips.addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true' ? 'false':'true');
+    sync();
+  });
+  modChips.addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    Array.from(modChips.children).forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    sync();
+  });
+
+  const form = document.getElementById('joinForm');
+  const sumList = document.getElementById('summaryList');
+  const picked = el => Array.from(el.children).filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
+
+  function values(){
+    return {
+      'Nombre':      form.nombre.value.trim(),
+      'WhatsApp':    form.fono.value.trim(),
+      'Nivel':       form.nivel.value,
+      'Disciplinas': picked(discChips).join(' · '),
+      'Modalidad':   picked(modChips).join('')
+    };
+  }
+  function sync(){
+    const v = values();
+    sumList.innerHTML = Object.entries(v).map(([k,val])=>
+      '<div class="row"><dt>'+k+'</dt><dd class="'+(val?'':'empty')+'">'+(val||'—')+'</dd></div>').join('');
+  }
+  form.addEventListener('input', sync);
+  form.addEventListener('change', sync);
+  sync();
+
+  function validate(){
+    const v = values(); let ok = true;
+    const rules = {
+      nombre:      v['Nombre'].length >= 2,
+      fono:        v['WhatsApp'].replace(/\D/g,'').length >= 8,
+      nivel:       !!v['Nivel'],
+      disciplina:  !!v['Disciplinas'],
+      modalidad:   !!v['Modalidad']
+    };
+    Object.entries(rules).forEach(([k,pass])=>{
+      const f = form.querySelector('[data-field="'+k+'"]');
+      f.classList.toggle('bad', !pass);
+      if(!pass) ok = false;
+    });
+    return ok;
+  }
+
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    if(!validate()){ form.querySelector('.bad input, .bad select, .bad .chip')?.focus(); return; }
+    const v = values();
+    form.outerHTML =
+      '<div class="done"><h3>Listo, '+v['Nombre'].split(' ')[0]+'</h3>' +
+      '<p>Recibimos tu solicitud para <strong>'+v['Disciplinas']+'</strong> en modalidad <strong>'+v['Modalidad'].toLowerCase()+'</strong>. Te escribimos al '+v['WhatsApp']+' dentro de las próximas 24 horas.</p></div>';
+  });
+
+  /* ---------- REVEAL ---------- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.12, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---------- keyboard on stage ---------- */
+  window.addEventListener('keydown', e=>{
+    const r = stage.getBoundingClientRect();
+    if (r.top > 0 || r.bottom < window.innerHeight) return;
+    if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(active+1); }
+    if (e.key === 'ArrowLeft'){  e.preventDefault(); goTo(active-1); }
+  });
+})();
+</script>
+</body>
+</html>
